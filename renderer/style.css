@@ -1,0 +1,314 @@
+/* ===== 全局样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: #0f3460;
+  --tomato-red: #e74c3c;
+  --tomato-red-light: #ff6b6b;
+  --tomato-red-dark: #c0392b;
+  --green: #2ecc71;
+  --blue: #3498db;
+  --text-primary: #ecf0f1;
+  --text-secondary: #bdc3c7;
+  --text-muted: #7f8c8d;
+  --ring-bg: #2c2c54;
+  --radius: 12px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: no-drag;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 自定义标题栏 ===== */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.3);
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+.title-bar-drag {
+  padding-left: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.title-bar-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.title-bar-controls {
+  display: flex;
+  -webkit-app-region: no-drag;
+}
+
+.title-btn {
+  width: 36px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+}
+
+.title-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.title-btn-close:hover {
+  background: var(--tomato-red);
+}
+
+/* ===== 主容器 ===== */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px 20px;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+/* ===== 今日计数 ===== */
+.today-count {
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.count-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tomato-red);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 15px;
+  transition: transform var(--transition);
+}
+
+.count-number.pulse {
+  animation: countPulse 0.5s ease-out;
+}
+
+@keyframes countPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ===== 模式标签 ===== */
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 3px;
+}
+
+.mode-tab {
+  padding: 6px 18px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  background: transparent;
+}
+
+.mode-tab.active {
+  background: var(--tomato-red);
+  color: white;
+}
+
+.mode-tab.break-active {
+  background: var(--green);
+  color: white;
+}
+
+/* ===== 圆形进度环 ===== */
+.timer-ring-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 4px 0;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.ring-bg {
+  stroke: var(--ring-bg);
+}
+
+.ring-progress {
+  stroke: var(--tomato-red);
+  transition: stroke-dashoffset 0.3s linear, stroke var(--transition);
+}
+
+.ring-progress.break-mode {
+  stroke: var(--green);
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  font-family: 'Segoe UI', 'Consolas', 'Microsoft YaHei', monospace;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.timer-text.urgent {
+  color: var(--tomato-red-light);
+  animation: urgentBlink 1s ease-in-out infinite;
+}
+
+@keyframes urgentBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== 控制按钮 ===== */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn-primary {
+  background: var(--tomato-red);
+  color: white;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background: var(--tomato-red-light);
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn-primary.pause-mode {
+  background: var(--blue);
+}
+
+.btn-primary.pause-mode:hover {
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  min-width: 100px;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+/* ===== 选项 ===== */
+.options {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.option-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.option-toggle:hover {
+  color: var(--text-secondary);
+}
+
+.option-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--tomato-red);
+  cursor: pointer;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

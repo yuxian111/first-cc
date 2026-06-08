@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="title-bar">
+    <div class="title-bar-drag">
+      <span class="title-bar-text">🍅 番茄钟</span>
+    </div>
+    <div class="title-bar-controls">
+      <button class="title-btn title-btn-minimize" id="btn-minimize" title="最小化">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="title-btn title-btn-close" id="btn-close" title="关闭">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="2" x2="2" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <!-- 今日番茄计数 -->
+    <div class="today-count" id="today-count">
+      <span>今日完成</span>
+      <span class="count-number" id="count-display">0</span>
+      <span>个番茄 🍅</span>
+    </div>
+
+    <!-- 模式标签 -->
+    <div class="mode-tabs">
+      <span class="mode-tab" id="mode-label">工作时间</span>
+    </div>
+
+    <!-- 圆形进度环 -->
+    <div class="timer-ring-container">
+      <svg class="timer-ring" viewBox="0 0 200 200">
+        <!-- 背景圆环 -->
+        <circle class="ring-bg"
+          cx="100" cy="100" r="85"
+          fill="none"
+          stroke-width="8"
+        />
+        <!-- 进度圆环 -->
+        <circle class="ring-progress"
+          id="ring-progress"
+          cx="100" cy="100" r="85"
+          fill="none"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-dasharray="534.07"
+          stroke-dashoffset="0"
+          transform="rotate(-90 100 100)"
+        />
+      </svg>
+      <!-- 时间显示 -->
+      <div class="timer-text" id="timer-display">25:00</div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-start-pause">
+        <span class="btn-icon">▶</span>
+        <span>开始</span>
+      </button>
+      <button class="btn btn-secondary" id="btn-reset">
+        <span class="btn-icon">↺</span>
+        <span>重置</span>
+      </button>
+    </div>
+
+    <!-- 底部选项 -->
+    <div class="options">
+      <label class="option-toggle" id="option-ontop">
+        <input type="checkbox" id="checkbox-ontop">
+        <span>窗口置顶</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 音频元素（用 Web Audio API 生成提示音） -->
+  <script src="app.js"></script>
+</body>
+</html>
